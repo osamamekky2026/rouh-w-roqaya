@@ -401,6 +401,7 @@
       events:{
         onReady: function(){
           ready = true;
+          window.__yt = player;
           if (pendingPlay){ pendingPlay = false; player.playVideo(); }
         },
         onStateChange: function(e){
