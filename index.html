@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf3e4">
+<meta name="robots" content="noindex">
+<title>ألف مبروك يا محمد — روح و رقُيه</title>
+<meta name="description" content="تهنئة لـ محمد السعدني بمولودتيه روح و رقُيه.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237a1c22'/%3E%3Cpath d='M32 48s-14-8.6-14-18a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 9.4-14 18-14 18z' fill='%23e3c77a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fbf3e4;
+    --cream-2:#f6ead3;
+    --paper:#fdf8ee;
+    --red:#7a1c22;
+    --red-deep:#5c1218;
+    --gold:#c9a227;
+    --gold-soft:#e3c77a;
+    --ink:#3b2a20;
+    --ink-soft:#6d5a4a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(circle at 18% 8%, rgba(201,162,39,.10), transparent 42%),
+      radial-gradient(circle at 88% 62%, rgba(122,28,34,.07), transparent 45%),
+      var(--cream);
+    color:var(--ink);
+    font-family:'Amiri', 'Times New Roman', serif;
+    font-size:18px;
+    line-height:1.95;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body.locked{overflow:hidden}
+  .display{font-family:'Aref Ruqaa', 'Amiri', serif; font-weight:400}
+
+  /* invitation frame */
+  .frame{position:fixed; inset:9px; border:1px solid rgba(201,162,39,.5); border-radius:6px; pointer-events:none; z-index:4}
+  .frame::before,.frame::after{
+    content:""; position:absolute; width:7px; height:7px; background:var(--gold);
+    transform:rotate(45deg); opacity:.75;
+  }
+  .frame::before{top:-4px; right:-4px}
+  .frame::after{bottom:-4px; left:-4px}
+
+  .wrap{max-width:640px; margin:0 auto; padding:34px 22px 64px; position:relative; z-index:6}
+  @media (min-width:700px){ .wrap{padding:56px 30px 80px} }
+
+  .eyebrow{
+    font-size:.8rem; letter-spacing:.22em; text-transform:none; color:var(--red);
+    opacity:.85; margin:0 0 10px; font-family:'Amiri',serif;
+  }
+  .rule{display:flex; align-items:center; justify-content:center; gap:10px; margin:22px auto; max-width:230px}
+  .rule span{flex:1; height:1px; background:linear-gradient(to left, transparent, rgba(201,162,39,.85), transparent)}
+  .rule i{width:6px; height:6px; background:var(--gold); transform:rotate(45deg); display:block; opacity:.9}
+
+  h1,h2,h3{margin:0; font-weight:400; color:var(--red-deep); line-height:1.35}
+  p{margin:0 0 14px}
+  .muted{color:var(--ink-soft)}
+
+  /* gate */
+  .gate{
+    position:fixed; inset:0; z-index:50; display:grid; place-items:center; padding:22px;
+    background:
+      radial-gradient(circle at 50% 28%, #fffaf0 0%, var(--cream-2) 62%, #f2e4c9 100%);
+    transition:opacity .95s ease, visibility .95s ease;
+  }
+  .gate.done{opacity:0; visibility:hidden; pointer-events:none}
+  .gate-card{
+    position:relative; width:100%; max-width:340px; text-align:center;
+    background:linear-gradient(180deg,#fffdf7 0%, var(--paper) 55%, #f9efdb 100%);
+    border:1px solid rgba(201,162,39,.65);
+    border-radius:3px; padding:34px 24px 30px;
+    box-shadow:0 24px 60px -28px rgba(92,18,24,.45), 0 2px 0 rgba(255,255,255,.8) inset;
+    animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .gate-card::before{
+    content:""; position:absolute; inset:7px; border:1px solid rgba(201,162,39,.32); border-radius:2px; pointer-events:none;
+  }
+  .gate h1{font-family:'Aref Ruqaa',serif; font-size:clamp(38px,11vw,52px); color:var(--red); letter-spacing:.01em}
+  .gate-sub{margin:6px 0 2px; font-size:1.12rem; color:var(--ink)}
+  .gate-names{font-family:'Aref Ruqaa',serif; color:var(--gold); font-size:1.16rem; letter-spacing:.06em; margin:0 0 22px}
+  .gate-hint{font-size:.82rem; color:var(--ink-soft); margin:14px 0 0; opacity:.85}
+
+  button{font-family:inherit}
+  .open-btn{
+    display:inline-block; cursor:pointer; border:1px solid var(--red);
+    background:var(--red); color:#fdf6e7; font-size:1.02rem; letter-spacing:.02em;
+    padding:11px 30px; border-radius:2px; position:relative; overflow:hidden;
+    transition:transform .35s ease, background .35s ease, box-shadow .35s ease;
+    box-shadow:0 10px 26px -14px rgba(92,18,24,.8);
+  }
+  .open-btn:hover{background:var(--red-deep); transform:translateY(-1px)}
+  .open-btn:active{transform:translateY(0)}
+
+  /* hero */
+  .hero{text-align:center; padding:26px 0 4px}
+  .hero h2{font-family:'Aref Ruqaa',serif; font-size:clamp(32px,9vw,46px); margin-bottom:14px}
+  .hero p{font-size:1.08rem; color:var(--ink-soft); max-width:34ch; margin-inline:auto}
+
+  /* twins */
+  .twins{display:grid; gap:16px; margin:26px 0 10px}
+  @media(min-width:620px){ .twins{grid-template-columns:1fr 1fr; gap:18px} }
+  .twin{
+    position:relative; text-align:center; padding:26px 20px 24px;
+    background:linear-gradient(180deg,#fffdf8,#f9f0dc);
+    border:1px solid rgba(201,162,39,.55); border-radius:3px;
+    box-shadow:0 18px 40px -30px rgba(92,18,24,.55);
+  }
+  .twin::before{content:""; position:absolute; inset:6px; border:1px solid rgba(201,162,39,.26); border-radius:2px; pointer-events:none}
+  .twin .name{font-family:'Aref Ruqaa',serif; font-size:clamp(40px,12vw,56px); color:var(--red); line-height:1.15; margin:2px 0 8px}
+  .twin .line{font-size:1rem; color:var(--ink-soft); margin:0}
+  .twin .tag{font-size:.74rem; letter-spacing:.2em; color:var(--gold); opacity:.9; margin:0 0 4px}
+
+  /* blessing */
+  .blessing{
+    margin:30px 0 0; padding:26px 22px; text-align:center;
+    border:1px solid rgba(201,162,39,.45); border-radius:3px;
+    background:linear-gradient(180deg, rgba(253,248,238,.9), rgba(246,234,211,.55));
+  }
+  .blessing p{font-size:1.06rem; color:var(--ink)}
+  .blessing p:last-child{margin-bottom:0}
+
+  /* music */
+  .music{margin-top:34px}
+  .card{
+    position:relative; padding:24px 20px 20px;
+    background:linear-gradient(180deg,#fffdf8,#f8eeda);
+    border:1px solid rgba(201,162,39,.55); border-radius:3px;
+    box-shadow:0 20px 46px -34px rgba(92,18,24,.6);
+  }
+  .card::before{content:""; position:absolute; inset:6px; border:1px solid rgba(201,162,39,.24); border-radius:2px; pointer-events:none}
+  .card .eyebrow{margin-bottom:4px}
+  .card h3{font-family:'Aref Ruqaa',serif; font-size:1.5rem; margin:0 0 2px}
+  .now-day{font-size:.86rem; color:var(--gold); letter-spacing:.14em; margin:0 0 12px}
+  .track{font-family:'Aref Ruqaa',serif; font-size:1.32rem; color:var(--red-deep); line-height:1.5}
+  .artist{font-size:.95rem; color:var(--ink-soft); margin:0 0 16px}
+
+  .player{display:flex; align-items:center; gap:12px; direction:rtl}
+  .pp{
+    flex:0 0 auto; width:46px; height:46px; border-radius:50%; cursor:pointer;
+    border:1px solid rgba(122,28,34,.75); background:var(--red); color:#fdf6e7;
+    display:grid; place-items:center; font-size:.95rem; line-height:1;
+    box-shadow:0 10px 22px -14px rgba(92,18,24,.9); transition:background .3s, transform .2s;
+  }
+  .pp:hover{background:var(--red-deep)}
+  .pp:active{transform:scale(.96)}
+  .pp svg{width:16px; height:16px; fill:#fdf6e7}
+  .bar{flex:1; height:3px; background:rgba(122,28,34,.16); border-radius:2px; overflow:hidden}
+  .bar .fill{height:100%; width:0%; background:linear-gradient(to left, var(--gold), var(--red)); border-radius:2px; transition:width .35s linear}
+  .time{flex:0 0 auto; font-size:.8rem; color:var(--ink-soft); font-variant-numeric:tabular-nums; direction:ltr}
+  .note{font-size:.84rem; color:var(--ink-soft); margin:14px 0 0; opacity:.9}
+
+  .fallback{display:none; font-size:.95rem; color:var(--ink-soft); margin-top:14px}
+  .fallback.on{display:block}
+  .ghost{
+    display:inline-block; margin-top:10px; cursor:pointer; background:transparent;
+    border:1px solid rgba(122,28,34,.5); color:var(--red); border-radius:2px;
+    padding:7px 16px; font-size:.9rem;
+  }
+
+  .week{list-style:none; margin:18px 0 0; padding:14px 0 0; border-top:1px solid rgba(201,162,39,.3)}
+  .week li{display:flex; align-items:baseline; gap:10px; padding:7px 2px; font-size:.94rem; color:var(--ink-soft)}
+  .week li .d{flex:0 0 58px; color:var(--gold); font-size:.82rem; letter-spacing:.06em}
+  .week li .t{flex:1}
+  .week li .a{font-size:.82rem; opacity:.75}
+  .week li.now{color:var(--red-deep)}
+  .week li.now .d{color:var(--red)}
+  .week li.now .t{font-weight:700}
+
+  /* closing */
+  .close{text-align:center; margin-top:40px; color:var(--ink-soft); font-size:.95rem}
+  .close .sig{font-family:'Aref Ruqaa',serif; color:var(--red); font-size:1.3rem; display:block; margin-bottom:2px}
+
+  /* floating toggle */
+  .mini{
+    position:fixed; inset-inline-start:14px; bottom:14px; z-index:20;
+    width:42px; height:42px; border-radius:50%; cursor:pointer;
+    border:1px solid rgba(201,162,39,.7); background:rgba(253,248,238,.94);
+    color:var(--red); display:grid; place-items:center;
+    box-shadow:0 10px 26px -16px rgba(92,18,24,.8);
+    opacity:0; transform:translateY(10px); transition:opacity .5s, transform .5s;
+    backdrop-filter:blur(4px);
+  }
+  body.open .mini{opacity:1; transform:translateY(0)}
+  .mini svg{width:15px; height:15px; fill:var(--red)}
+
+  /* petals */
+  .petals{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:3; display:none}
+  body.open .petals{display:block}
+  .petal{
+    position:absolute; top:-24px; width:9px; height:9px; opacity:0;
+    background:var(--gold-soft); border-radius:60% 0 60% 0;
+    animation:fall linear infinite;
+  }
+
+  /* reveal */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .9s ease, transform .9s ease}
+  .reveal.in{opacity:1; transform:none}
+
+  .yt-host{position:absolute; width:2px; height:2px; overflow:hidden; opacity:0; pointer-events:none; top:0; inset-inline-start:0}
+
+  @keyframes rise{from{opacity:0; transform:translateY(18px) scale(.985)} to{opacity:1; transform:none}}
+  @keyframes fall{
+    0%{opacity:0; transform:translate3d(0,-10px,0) rotate(0deg)}
+    12%{opacity:.55}
+    100%{opacity:0; transform:translate3d(28px, 105vh, 0) rotate(220deg)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none}
+    .gate-card{animation:none}
+    .petals{display:none !important}
+    .bar .fill{transition:none}
+  }
+</style>
+</head>
+<body class="locked">
+<div class="frame" aria-hidden="true"></div>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <p class="eyebrow">دعوة فرح</p>
+    <h1>ألف مبروك</h1>
+    <p class="gate-sub">محمد السعدني</p>
+    <p class="gate-names">روح · رقُيه</p>
+    <button class="open-btn" id="openBtn">افتح التهنئة</button>
+    <p class="gate-hint">مع شوية موسيقى</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">الحمد لله</p>
+    <h2>ألف مبروك يا محمد</h2>
+    <p>ربنا كمّل الفرحة وجابلك اتنين مرة واحدة: روح و رقُيه. ربنا يخليهم لك ويبارك فيهم.</p>
+  </section>
+
+  <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
+
+  <section class="twins">
+    <article class="twin reveal">
+      <p class="tag">البنت الأولى</p>
+      <div class="name">روح</div>
+      <p class="line">الاسم على المسمى… روح حلوة نزّلت روح ونور على البيت.</p>
+    </article>
+    <article class="twin reveal">
+      <p class="tag">البنت التانية</p>
+      <div class="name">رقُيه</div>
+      <p class="line">وحلاوة تانية… رقُيه اللي خلّت الفرحة تبقى فرحتين.</p>
+    </article>
+  </section>
+
+  <section class="blessing reveal">
+    <p class="eyebrow">دعوة من القلب</p>
+    <p>ربنا يباركلك فيهم، ويجعلهم من الصالحين، ويحفظهم لك في عينه، ويكبروا في نعمة وعافية.</p>
+    <p>ويا رب تفرح بيهم في كل خطوة، ويبقوا سندك وضحكتك.</p>
+  </section>
+
+  <section class="music">
+    <div class="card reveal">
+      <p class="eyebrow">موسيقى الأسبوع</p>
+      <h3>أغنية النهارده</h3>
+      <p class="now-day" id="nowDay">—</p>
+      <div class="track" id="trackTitle">—</div>
+      <p class="artist" id="trackArtist">—</p>
+
+      <div class="player" id="playerBox">
+        <button class="pp" id="pp" aria-label="تشغيل">
+          <svg id="ppIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="bar"><div class="fill" id="fill"></div></div>
+        <span class="time" id="time">0:00</span>
+      </div>
+
+      <div class="fallback" id="fallback">
+        <span id="fallbackMsg">الأغنية دي مش راضية تشتغل دلوقتي.</span>
+        <br>
+        <button class="ghost" id="nextBtn">اسمع تراك تاني</button>
+      </div>
+
+      <p class="note">كل يوم له أغنية… التراك بيتغيّر مع الصبح.</p>
+
+      <ul class="week" id="week"></ul>
+      <div class="yt-host" id="ytHost"></div>
+    </div>
+  </section>
+
+  <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
+
+  <section class="close reveal">
+    <span class="sig">بمحبة، أسامة</span>
+    ديسمبر ٢٠٢٦
+  </section>
+
+</main>
+
+<button class="mini" id="mini" aria-label="تشغيل أو إيقاف الموسيقى">
+  <svg id="miniIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+</button>
+
+<script>
+(function(){
+  var TRACKS = [
+    {d:6, day:'السبت',    title:'مبروك علينا',   artist:'رامي صبري',   id:'X5rcprlaYh8'},
+    {d:0, day:'الأحد',    title:'يا فرحة',        artist:'تامر حسني',    id:'ulYy8d9htxU'},
+    {d:1, day:'الاثنين',  title:'نور العين',      artist:'عمرو دياب',    id:'KLJA-srM_yM'},
+    {d:2, day:'الثلاثاء', title:'البيبي الصغير',  artist:'طيور الجنة',   id:'EyfPbjiczc4'},
+    {d:3, day:'الأربعاء', title:'نقاوة عيني',     artist:'محمد حماقي',   id:'2KvPXKtTgbo'},
+    {d:4, day:'الخميس',   title:'نسم علينا الهوا', artist:'فيروز',        id:'PY1Ue0ykOrA'},
+    {d:5, day:'الجمعة',   title:'عود هادي',       artist:'موسيقى هادئة', id:'W7lg5Qg8Qf4'}
+  ];
+
+  var todayIdx = 0;
+  var today = new Date().getDay();
+  for (var i=0;i<TRACKS.length;i++){ if (TRACKS[i].d === today){ todayIdx = i; break; } }
+  var idx = todayIdx;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var nowDayEl = $('nowDay'), titleEl = $('trackTitle'), artistEl = $('trackArtist');
+  var pp = $('pp'), ppIcon = $('ppIcon'), fill = $('fill'), timeEl = $('time');
+  var playerBox = $('playerBox'), fallback = $('fallback'), fallbackMsg = $('fallbackMsg'), nextBtn = $('nextBtn');
+  var mini = $('mini'), miniIcon = $('miniIcon');
+
+  var ICON_PLAY = 'M8 5v14l11-7z';
+  var ICON_PAUSE = 'M6 5h4v14H6zM14 5h4v14h-4z';
+
+  function setIcon(playing){
+    var d = playing ? ICON_PAUSE : ICON_PLAY;
+    ppIcon.innerHTML = '<path d="'+d+'"/>';
+    miniIcon.innerHTML = '<path d="'+d+'"/>';
+    pp.setAttribute('aria-label', playing ? 'إيقاف' : 'تشغيل');
+  }
+
+  function renderWeek(){
+    var ul = $('week');
+    var html = '';
+    for (var i=0;i<TRACKS.length;i++){
+      var t = TRACKS[i];
+      html += '<li class="'+(i===todayIdx?'now':'')+'">'
+            + '<span class="d">'+t.day+'</span>'
+            + '<span class="t">'+t.title+'</span>'
+            + '<span class="a">'+t.artist+'</span>'
+            + '</li>';
+    }
+    ul.innerHTML = html;
+  }
+
+  function renderTrack(){
+    var t = TRACKS[idx];
+    nowDayEl.textContent = t.day + (idx===todayIdx ? ' — النهارده' : '');
+    titleEl.textContent = t.title;
+    artistEl.textContent = t.artist;
+    document.title = t.title + ' — ألف مبروك يا محمد';
+  }
+
+  function fmt(s){
+    if (!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s/60), r = Math.floor(s%60);
+    return m + ':' + (r<10?'0':'') + r;
+  }
+
+  /* ---------- YouTube ---------- */
+  var player = null, ready = false, pendingPlay = false, tick = null, apiFailed = false;
+
+  function showFallback(msg){
+    fallbackMsg.textContent = msg || 'الأغنية دي مش راضية تشتغل دلوقتي.';
+    fallback.classList.add('on');
+    playerBox.style.display = 'none';
+    setIcon(false);
+  }
+  function hideFallback(){
+    fallback.classList.remove('on');
+    playerBox.style.display = 'flex';
+  }
+
+  function loadTrack(i){
+    idx = i;
+    renderTrack();
+    hideFallback();
+    if (player && ready){
+      try { player.loadVideoById(TRACKS[idx].id); } catch(e){ showFallback(); }
+    }
+  }
+
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('ytHost', {
+      height:'2', width:'2',
+      videoId: TRACKS[idx].id,
+      playerVars:{
+        controls:0, modestbranding:1, rel:0, showinfo:0,
+        iv_load_policy:3, disablekb:1, playsinline:1, fs:0
+      },
+      events:{
+        onReady: function(){
+          ready = true;
+          if (pendingPlay){ pendingPlay = false; player.playVideo(); }
+        },
+        onStateChange: function(e){
+          if (e.data === YT.PlayerState.PLAYING){
+            setIcon(true); hideFallback(); startTick();
+          } else if (e.data === YT.PlayerState.PAUSED){
+            setIcon(false); stopTick();
+          } else if (e.data === YT.PlayerState.ENDED){
+            try { player.seekTo(0); player.playVideo(); } catch(err){ setIcon(false); }
+          } else if (e.data === YT.PlayerState.BUFFERING){
+            setIcon(true);
+          }
+        },
+        onError: function(){
+          showFallback('الأغنية دي مش متاحة دلوقتي، بس الفرحة تمام.');
+        }
+      }
+    });
+  };
+
+  function startTick(){
+    stopTick();
+    tick = setInterval(function(){
+      if (!player || !ready) return;
+      try {
+        var d = player.getDuration() || 0;
+        var c = player.getCurrentTime() || 0;
+        if (d > 0){
+          fill.style.width = Math.min(100, (c/d)*100) + '%';
+          timeEl.textContent = fmt(c);
+        }
+      } catch(e){}
+    }, 600);
+  }
+  function stopTick(){ if (tick){ clearInterval(tick); tick = null; } }
+
+  function toggle(){
+    if (!player || !ready){
+      pendingPlay = true;
+      return;
+    }
+    try {
+      var st = player.getPlayerState();
+      if (st === YT.PlayerState.PLAYING){ player.pauseVideo(); }
+      else { player.playVideo(); }
+    } catch(e){ showFallback(); }
+  }
+
+  /* ---------- gate ---------- */
+  var opened = false;
+  function openPage(){
+    if (opened) return;
+    opened = true;
+    $('gate').classList.add('done');
+    document.body.classList.remove('locked');
+    document.body.classList.add('open');
+    makePetals();
+    revealNow();
+    if (ready){ try { player.playVideo(); } catch(e){} }
+    else { pendingPlay = true; }
+  }
+  $('openBtn').addEventListener('click', openPage);
+  pp.addEventListener('click', toggle);
+  mini.addEventListener('click', toggle);
+  nextBtn.addEventListener('click', function(){ loadTrack((idx+1) % TRACKS.length); });
+
+  /* ---------- petals ---------- */
+  function makePetals(){
+    var box = $('petals');
+    for (var i=0;i<9;i++){
+      var p = document.createElement('span');
+      p.className = 'petal';
+      p.style.left = (5 + Math.random()*90) + '%';
+      p.style.animationDuration = (9 + Math.random()*9) + 's';
+      p.style.animationDelay = (Math.random()*7) + 's';
+      p.style.opacity = '0';
+      var s = 6 + Math.random()*6;
+      p.style.width = s + 'px'; p.style.height = s + 'px';
+      box.appendChild(p);
+    }
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  var io = null;
+  function revealNow(){
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)){
+      for (var i=0;i<els.length;i++) els[i].classList.add('in');
+      return;
+    }
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.15});
+    for (var j=0;j<els.length;j++) io.observe(els[j]);
+  }
+
+  /* ---------- boot ---------- */
+  renderTrack();
+  renderWeek();
+  setIcon(false);
+
+  var s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = function(){ apiFailed = true; showFallback('الموسيقى مش راضية تحمّل… بس التهنئة وصلت.'); };
+  document.head.appendChild(s);
+
+  setTimeout(function(){
+    if (!ready && !apiFailed){ showFallback('الموسيقى مش راضية تحمّل… جرّب تحدّث الصفحة.'); }
+  }, 12000);
+})();
+</script>
+</body>
+</html>
